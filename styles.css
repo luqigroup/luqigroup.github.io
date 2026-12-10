@@ -1,6 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Noticia+Text:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
-/* Same look as alisiahkoohi.github.io (its styles.css, with this site's pages in the menu).
+/* Same look as alisiahkoohi.github.io (its styles.css, with this site's sections in the menu).
    Colours. Light: the slide grays (GrayText #434343, LightGray #c0c0c0) on #fcfcfc, with orange
    (#FF9500) links. Dark: the previous site's dark theme (custom_dark.scss). */
 :root {
@@ -11,6 +11,7 @@
   --heading-color: #434343;
   --border-color: #434343;
   --rule-color: #434343;
+  --section-rule-color: #dee2e6;   /* the previous site's h2 rule */
   --menu-rule-color: #c0c0c0;
 }
 :root[data-theme="dark"] {
@@ -21,6 +22,7 @@
   --heading-color: #f7ac43;
   --border-color: #727475;
   --rule-color: #727475;
+  --section-rule-color: #5a5b5a;
   --menu-rule-color: #4a4a4a;
   color-scheme: dark;
 }
@@ -46,7 +48,7 @@ a:hover { text-decoration: underline; }
 h1, h2, h3, h4, h5, h6 { text-align: left; color: var(--heading-color); line-height: 1.25; }
 h2 { margin: 2rem 0 .75rem; }
 h3 { margin: 1.5rem 0 .5rem; font-weight: 700; }   /* subtitles (Former members): bold, like the page titles */
-hr { border: 0; border-top: 1px solid var(--rule-color); margin: 1.5rem 0; }
+hr { border: 0; border-top: 1px solid var(--section-rule-color); margin: 1.5rem 0; }
 
 /* Header: the lab name, and the light/dark toggle in the top-right corner. */
 header.site { position: relative; margin-bottom: 2.25rem; }
@@ -59,15 +61,15 @@ header.site .theme-toggle {
 }
 header.site .theme-toggle:hover { background: var(--highlight-color); }
 
-/* Menu, after the previous site's contents column: plain links on a thin rule, the current page
-   in orange with an orange marker. Wide screens: a column beside the text, the rule on its left.
-   Narrow screens: a row under the name, the rule underneath. */
+/* Menu, after the previous site's contents column: plain links on a thin rule to the sections of
+   this one page, the section being read in orange with an orange marker. Wide screens: a column
+   beside the text, the rule on its left. Narrow screens: no menu, as on the previous site. */
 .site-menu ul { list-style: none; margin: 0; padding: 0; }
-.site-menu li a { display: block; color: var(--dark-color); font-size: 1.05rem; }
+.site-menu li a { display: block; color: var(--dark-color); font-size: .875rem; }   /* the previous site's contents column */
 .site-menu li a:hover { color: var(--link-color); text-decoration: none; }
-body.home a.nav-home, body.members a.nav-members, body.research a.nav-research {
-  color: var(--link-color); border-color: var(--link-color);
-}
+.site-menu li.current > a { color: var(--link-color); border-color: var(--link-color); }   /* the section being read */
+.site-menu li.sub { display: none; }                          /* Publications' lists, */
+.site-menu li.sub a { padding-left: 1.7rem; }
 
 /* Wide screens: the menu is pinned just right of the text column (800px, centred, text 1.5em in)
    and stays put while the page scrolls; the light/dark toggle sits above it, level with the name. */
@@ -77,19 +79,19 @@ body.home a.nav-home, body.members a.nav-members, body.research a.nav-research {
   header.site .theme-toggle { top: 2.35rem; right: auto; }   /* left edge on the menu's rule */
   .site-menu ul { border-left: 1px solid var(--menu-rule-color); }
   .site-menu li a { margin-left: -1px; padding: .15rem 0 .15rem .85rem; border-left: 2px solid transparent; }
+  .site-menu.in-research li.sub { display: block; }           /* only while reading Publications */
   header.site { margin-bottom: 1.5rem; }
 }
 @media (max-width: 1149.98px) {
-  .site-menu ul { display: flex; flex-wrap: wrap; column-gap: 1.25rem; border-bottom: 1px solid var(--menu-rule-color); }
-  .site-menu li a { margin-bottom: -1px; padding: .15rem 0 .35rem; border-bottom: 2px solid transparent; }
-  #title-block-header { display: none; }   /* the underlined menu entry already names the page */
+  .site-menu { display: none; }   /* narrow screens: no menu, just the one page */
 }
 
-/* Page titles (every page but Home): the size and place of the lab's full name on Home, in bold. */
-#title-block-header { margin: 0; }
-#title-block-header h1.title {
-  margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.5; color: var(--dark-color);
+/* Section titles (Research, Team members): the size of the lab's full name on Home, in bold. */
+.section-block { border-top: 1px solid var(--section-rule-color); margin-top: 2rem; }   /* a line between sections */
+.section-block h2 {
+  margin: 1.5rem 0 .75rem; font-size: 1.25rem; font-weight: 700; line-height: 1.5; color: var(--dark-color);
 }
+.section-block, .section-block h3 { scroll-margin-top: 1rem; }
 
 /* Home page: the affiliation block. */
 .home-meta { text-align: left; }
@@ -105,9 +107,9 @@ body.home a.nav-home, body.members a.nav-members, body.research a.nav-research {
 }
 
 /* Page lists: flush left, with the small right triangle the CV uses (\blacktriangleright). */
-body > ul { list-style: none; padding-left: 0; margin-left: 0; }
-body > ul > li { position: relative; padding-left: 1.1em; }
-body > ul > li::before { content: "\25B8"; position: absolute; left: 0; }
+body > ul, .section-block > ul { list-style: none; padding-left: 0; margin-left: 0; }
+body > ul > li, .section-block > ul > li { position: relative; padding-left: 1.1em; }
+body > ul > li::before, .section-block > ul > li::before { content: "\25B8"; position: absolute; left: 0; }
 
 /* Credits sit flush at the bottom of the window on short pages, after the content on long ones. */
 footer.site { border-top: 1px solid var(--rule-color); position: absolute; left: 1.5em; right: 1.5em; bottom: 0; }
@@ -117,11 +119,8 @@ footer.site p { font-size: smaller; }
 @media (max-width: 991.98px) {
   header.site h1, .home-meta { text-align: center; }
   .home-logo { float: none; display: block; margin: 0 auto 1.25rem; }
-  .site-menu ul { justify-content: center; }
 }
 @media (max-width: 600px) {
   body { padding: 1.5rem 1rem 5.5rem; }
-  .site-menu ul { justify-content: space-between; column-gap: .6rem; }   /* one row on a phone */
-  .site-menu li a { font-size: .95rem; }
   footer.site { left: 1rem; right: 1rem; }
 }

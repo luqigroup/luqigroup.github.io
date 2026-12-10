@@ -1,5 +1,8 @@
 project:
   type: website
+  resources:
+    - research.html
+    - members.html
 
 website:
   title: "Laboratory for Uncertainty Quantification and Inference"
